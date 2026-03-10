@@ -1,10 +1,76 @@
-function AddRecipe() {
-    return (
-        <div className="min-h-screen bg-gray-800 flex items-center justify-center text-white">
-            <h1 className="text-4xl font-bold">
-                Add Recipe
-            </h1>
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+type Props = {
+    addRecipe: (recipe: any) => void
+  }
+
+
+function AddRecipe({ addRecipe }: Props) {
+    const [title, setTitle] = useState("")
+    const [ingredients, setIngredients] = useState("")
+    const [instructions, setInstructions] = useState("")
+    const navigate = useNavigate()
+    const handleSubmit = () => {
+  
+      addRecipe({
+        title,
+        ingredients: ingredients.split(","),
+        instructions
+      })
+      navigate('/all-recipes')
+    }
+    return (    
+    <div className="min-h-screen flex flex-col items-center justify-center p-4 bg-gradient-to-b from-slate-800 to-slate-900">
+      <div className="w-full max-w-md">
+        <h1 className="text-white text-center text-2xl font-bold mb-6">
+          Add Recipe
+        </h1>
+
+        <div className="flex flex-col gap-4 bg-white/10 backdrop-blur rounded-xl p-6 shadow-xl border border-white/20">
+          <div className="flex flex-col gap-2">
+            <label className="text-white text-sm font-medium">Recipe title</label>
+            <input
+              type="text"
+              placeholder="e.g. Chocolate Cake"
+              className="w-full border border-slate-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+            />
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <label className="text-white text-sm font-medium">Ingredients (comma separated)</label>
+            <input
+              type="text"
+              placeholder="e.g. flour, sugar, eggs"
+              className="w-full border border-slate-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+              value={ingredients}
+              onChange={(e) => setIngredients(e.target.value)}
+            />
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <label className="text-white text-sm font-medium">Instructions</label>
+            <textarea
+              placeholder="Write the steps..."
+              rows={4}
+              className="w-full border border-slate-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent resize-none"
+              value={instructions}
+              onChange={(e) => setInstructions(e.target.value)}
+            />
+          </div>
+
+         
+          <button
+            onClick={handleSubmit}
+            className="mt-2 w-full bg-amber-500 text-white font-semibold py-3 rounded-lg hover:bg-amber-600 transition-colors"
+          >
+            Submit
+          </button>
+         
         </div>
+      </div>
+    </div>
     )   
 }
 

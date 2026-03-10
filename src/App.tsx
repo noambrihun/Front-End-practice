@@ -1,22 +1,40 @@
-import { Routes, Route } from 'react-router-dom'
-import SideBar from './components/SideBar'
-import SearchRecipes from './pages/SearchRecipes'
-import AddRecipe from './pages/AddRecipe'
-import AllRecipes from './pages/AllRecipes'
-import HomePage from './pages/HomePage'
-import './index.css'
-function App() {
-  return (
-    <div className="min-h-screen bg-gray-800">
-      <SideBar />
-      <Routes>
-        <Route path="/" element={<HomePage   />} />
-      <Route path="/search-recipes" element={<SearchRecipes />} />
-        <Route path="/add-recipe" element={<AddRecipe />} />
-        <Route path="/all-recipes" element={<AllRecipes />} />
-      </Routes>
-    </div>
-  );
-}
+import { useState } from "react"
+import { Routes, Route } from "react-router-dom"
+import AllRecipes from "./pages/AllRecipes"
+import AddRecipe from "./pages/AddRecipe"
+import HomePage from "./pages/HomePage"
+import SearchRecipes from "./pages/SearchRecipes"
+import SideBar from "./components/SideBar"
 
+function App() {
+
+  const [recipes, setRecipes] = useState<any[]>([])
+
+  const addRecipe = (recipe: any) => {
+    setRecipes([...recipes, recipe])
+  }
+  
+
+  const deleteRecipe = (index: number) => {
+    const updated = recipes.filter((_, i) => i !== index)
+    setRecipes(updated)
+  }
+  
+
+  return (
+  <div className="min-h-screen bg-gray-100">
+
+    <SideBar />
+
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/all-recipes" element={<AllRecipes recipes={recipes} deleteRecipe={deleteRecipe} />} />
+      <Route path="/add-recipe" element={<AddRecipe addRecipe={addRecipe} />} />
+      <Route path="/search-recipes" element={<SearchRecipes />} />
+    </Routes>
+
+  </div>
+)
+  
+}
 export default App;
