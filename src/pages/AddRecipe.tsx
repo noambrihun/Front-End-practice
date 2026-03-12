@@ -1,24 +1,54 @@
-import { useState } from 'react';
+import { useState} from 'react';
 import { useNavigate } from 'react-router-dom';
-type Props = {
-    addRecipe: (recipe: any) => void
-  }
 
+type Recipe = {
+  _id: string;
+  title: string;
+  ingredients: string[];
+  instructions: string;
+};
 
-function AddRecipe({ addRecipe }: Props) {
+function AddRecipe( {addRecipe}: {addRecipe: (recipe: Recipe) => void}) {
     const [title, setTitle] = useState("")
     const [ingredients, setIngredients] = useState("")
     const [instructions, setInstructions] = useState("")
     const navigate = useNavigate()
-    const handleSubmit = () => {
-  
-      addRecipe({
-        title,
-        ingredients: ingredients.split(","),
-        instructions
+    const handleSubmit = async () => {
+
+      const ingredientsArray = ingredients.split(",").map(i => i.trim())
+     
+      const gptResponse = await fetch("http://localhost:3000/generate-recipe", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          title,
+          ingredients: ingredientsArray
+        })
       })
-      navigate('/all-recipes')
-    }
+     
+      const gptData = await gptResponse.json()
+     
+      const newRecipe = {
+        title,
+        ingredients: ingredientsArray,
+        instructions: gptData.instructions
+      }
+     
+      const res = await fetch("http://localhost:3000/all-recipes", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(newRecipe)
+      })
+     
+      const created = await res.json() as Recipe
+      addRecipe(created)
+      navigate("/all-recipes")
+     }
+
     return (    
     <div className="min-h-screen flex flex-col items-center justify-center p-4 bg-gradient-to-b from-slate-800 to-slate-900">
       <div className="w-full max-w-md">

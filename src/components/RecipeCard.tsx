@@ -1,11 +1,13 @@
+
 type RecipeCardProps = {
     title: string;
     instructions: string;
     ingredients: string[];
-    onDelete: () => void;
+    onDelete: (_id: string) => void;
+    _id: string;
 }
 
-function RecipeCard({ title, instructions, ingredients, onDelete }: RecipeCardProps) {
+function RecipeCard({ title, instructions, ingredients, onDelete, _id }: RecipeCardProps) {
     return (
       <div className="flex flex-col max-w-md w-full bg-gradient-to-br from-gray-900 to-gray-800 border border-gray-700 rounded-2xl shadow-lg hover:shadow-2xl hover:shadow-amber-500/10 transition-all duration-300 overflow-hidden">
         {/* flex-col=עמודות | max-w-md=רוחב מקס | w-full=רוחב מלא | bg-gradient-to-br=גרדיאנט לפינה | rounded-2xl=פינות מעוגלות | shadow + hover | transition */}
@@ -50,7 +52,7 @@ function RecipeCard({ title, instructions, ingredients, onDelete }: RecipeCardPr
           <div className="flex gap-3 pt-2 border-t border-gray-700 mt-auto">
             {/* flex gap-3=בשורה עם רווח | pt-2, border-t=קו מפריד | mt-auto=דחיפה לתחתית */}
             <button
-              onClick={onDelete}
+              onClick={() => onDelete(_id)}
               className="flex-1 bg-transparent border border-red-500/60 text-red-400 hover:bg-red-500 hover:text-white font-semibold px-4 py-2 rounded-lg transition-colors duration-200 cursor-pointer"
             >
               Delete
